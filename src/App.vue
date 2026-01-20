@@ -1,0 +1,84 @@
+<template>
+  <el-config-provider
+    :locale="locale"
+    :button="{ autoInsertSpace: true }"
+    :size="appStore.componentSize"
+    :experimental-features="{ ElementPlusCrx }"
+  >
+    <RouterView />
+  </el-config-provider>
+</template>
+
+<script setup>
+import useAppStore from '@/stores/useAppStore'
+import zhCn from 'element-plus/es/locale/lang/zh-cn'
+import en from 'element-plus/es/locale/lang/en'
+import { computed } from 'vue'
+
+const appStore = useAppStore()
+
+const locale = computed(() => {
+  return { zhCn: zhCn, en: en }[appStore.language]
+})
+
+const ElementPlusCrx = {
+  AgelTable: {
+    ElTable: {
+      highlightCurrentRow: true
+    },
+    ElTableColumn: {
+      showOverflowTooltip: true
+    }
+  },
+  AgelFormItem: {
+    AgelSelect: function (props) {
+      return {
+        placeholder: '请选择' + props.label
+      }
+    },
+    ElInput: function (props) {
+      return {
+        clearable: true,
+        placeholder: '请输入' + props.label
+      }
+    },
+    ElDatePicker: function (props) {
+      let valueFormat = 'YYYY-MM-DD'
+      let dateType = props?.attrs?.type
+      if (dateType == 'datetime' || dateType == 'datetimerange') {
+        valueFormat = 'YYYY-MM-DD HH:mm:ss'
+      }
+      if (dateType == 'month' || dateType == 'monthrange') {
+        valueFormat = 'YYYY-MM'
+      }
+      if (dateType == 'year') {
+        valueFormat = 'YYYY'
+      }
+      return {
+        valueFormat,
+        placeholder: '请选择' + props.label
+      }
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+  background-color: #f9f9f9;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #b6b6b6;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+</style>

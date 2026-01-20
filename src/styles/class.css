@@ -1,0 +1,167 @@
+body,
+html,
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+
+.flex-center {
+  @apply flex justify-center items-center;
+}
+
+.position-center {
+  @apply -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2;
+}
+
+.full-screen-view {
+  @apply w-screen h-screen fixed top-0 left-0;
+}
+
+.text-p {
+  color: var(--el-color-primary);
+}
+
+.bg-p {
+  background-color: var(--el-color-primary);
+}
+
+.agel-table-resize {
+  overflow: auto;
+}
+
+/* 表格样式 */
+.agel-table{
+
+  .el-table{
+    /* 表格斑马纹 */
+    --el-fill-color-lighter:#f7f8fb;
+    /* --el-table-header-bg-color: rgba(45,110,247,0.1); */
+    --el-table-header-bg-color: #F9F9F9;
+    tr{
+      height: 70px;
+    }
+    .el-table__header-wrapper{
+      font-size: 18px;
+      font-family: Alibaba PuHuiTi;
+      font-weight: 500;
+      color: #3c3e45;
+      line-height: 20px;
+      border-radius: 10px 10px 0 0;
+    }
+    tbody{
+      font-size: 18px;
+      font-family: Alibaba PuHuiTi2;
+      font-weight: 400;
+      color: #3c3e45;
+      line-height: 20px;
+    }
+  }
+
+  .el-pagination{
+      margin-top: 10px;
+      margin-left: auto;
+  }
+  .el-table th.el-table__cell{
+    background: rgba(229, 236, 252);
+    color: #3C3E45;
+  }
+}
+
+/*原生表格样式 - 模仿 AgelTable 样式*/
+.native-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  border: 1px solid #e5e6eb;
+
+  thead {
+    tr {
+      height: 70px;
+      background: rgba(229, 236, 252);
+
+      th {
+        padding: 12px 16px;
+        font-size: 16px;
+        font-family: Alibaba PuHuiTi 2.0, Alibaba PuHuiTi 2.0-500;
+        font-weight: 500;
+        color: #3c3e45;
+        text-align: center;
+        border: 1px solid #e5e6eb;
+        line-height: 20px;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      height: 70px;
+
+      &:nth-child(even) {
+        background: #f7f8fb;
+      }
+
+      &:hover {
+        background: #f5f7fa;
+      }
+
+      td {
+        padding: 12px 16px;
+        font-size: 16px;
+        font-family: Alibaba PuHuiTi 2.0, Alibaba PuHuiTi 2.0-400;
+        font-weight: 400;
+        color: #3c3e45;
+        text-align: center;
+        border: 1px solid #e5e6eb;
+        line-height: 20px;
+      }
+    }
+  }
+}
+
+.agel-table-resize{
+  flex: auto
+}
+
+.tinymce-box{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:20px 60px 0;
+
+  .title-box{
+    font-size: 30px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40px;
+ 
+  }
+
+    .content-box{
+      .i-item{
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+
+    
+      }
+
+      .i-content{
+        text-indent: 2em;
+          font-size: 18px;
+          color: #333;
+          margin-bottom: 20px;
+          line-height: 24px;
+        }
+   }
+}
+
+ .el-scrollbar__view {
+    margin: 0 !important;
+  }
+
+.el-tabs__item {
+  font-size: 19px;
+}
